@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Yılın En Boş İnsanı</title>
+<meta name="claude:search" content="Şaka amaçlı sahte ödül sertifikası. Krem renkli kâğıt üzerinde altın çerçeve, kırmızı mühür ve Yılın En Boş İnsanı başlığı var. Ödül İlhan’a verilir, gerekçeler arasında sabahtan akşama Medine ile konuşmak var, tarih otomatik gelir, mühüre dokununca konfeti yağar.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#1f1a14;--text:#f3e9d2;--paper:#fbf3dc;--ink:#3b2a14;--gold:#b8892b;--red:#a3202a;--field:#2e271d;--line:#5a4a30;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#e9e0cb;--text:#3b2a14;--field:#fff;--line:#c9b98f}}
+:root[data-theme="dark"]{--bg:#1f1a14}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;display:flex;flex-direction:column;align-items:center;gap:16px;padding:18px 14px 32px;min-height:100vh;min-height:100dvh}
+.bar{display:flex;gap:8px;width:min(100%,520px)}
+input{flex:1;min-width:0;font:inherit;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--text)}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;background:var(--gold);color:#1f1500;padding:10px 18px;cursor:pointer}
+.cert{width:min(100%,520px);background:var(--paper);color:var(--ink);border:10px double var(--gold);padding:28px 20px 22px;text-align:center;position:relative;overflow:hidden}
+.cert h1{margin:6px 0 2px;font-size:clamp(1.7rem,8vw,2.4rem);line-height:1.1;color:var(--red)}
+.sub{margin:0 0 16px;font-size:.95rem;letter-spacing:.04em}
+.cert p{margin:8px 0;line-height:1.45}
+#who{margin:10px 0;font-size:clamp(1.8rem,9vw,2.7rem);font-style:italic;border-bottom:2px solid var(--gold);padding-bottom:6px;word-break:break-word}
+ul{list-style:none;padding:0;margin:14px 0;text-align:left}
+li{padding:6px 0 6px 22px;position:relative;line-height:1.4}
+li::before{content:"★";position:absolute;left:0;color:var(--gold)}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:18px;font-size:.9rem}
+.foot div{flex:1}
+.sig{border-top:1px solid var(--ink);padding-top:4px}
+.seal{flex:0 0 84px;width:84px;height:84px;border-radius:50%;background:var(--red);color:#fbe9c0;border:3px dashed #fbe9c0;outline:4px solid var(--red);display:flex;align-items:center;justify-content:center;text-align:center;font-size:.72rem;font-weight:700;line-height:1.15;cursor:pointer;padding:6px}
+.seal:focus-visible{outline-color:var(--ink)}
+.cr7{display:flex;align-items:center;gap:14px;width:min(100%,520px);border:2px solid var(--gold);border-radius:14px;padding:12px 16px;background:var(--field);line-height:1.35}
+.num{flex:0 0 64px;height:64px;border-radius:12px;background:var(--red);color:#fbe9c0;font-size:2.4rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.more{margin-top:4px;font-size:1.05rem;padding:12px 24px}
+#pop{width:min(100%,520px);display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+#pop[hidden]{display:none}
+.card{background:var(--red);color:#fbe9c0;border-radius:18px;padding:22px 26px;font-size:clamp(1.5rem,7vw,2rem);font-weight:700;box-shadow:0 14px 30px rgba(0,0,0,.35);animation:pop .7s cubic-bezier(.2,1.6,.4,1) both;transform-origin:50% 100%}
+@keyframes pop{from{opacity:0;transform:translateY(60px) scale(.3) rotate(-8deg)}to{opacity:1;transform:none}}
+.bye{font-size:1.3rem;animation:fadein 1s ease both}
+.bye small{display:block;margin-top:6px;font-size:1rem;color:var(--gold);font-style:italic}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.card,.bye{animation:none}}
+.intro{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;cursor:pointer;transition:opacity .4s}
+.intro.gone{opacity:0;pointer-events:none}
+.ic{background:#ffd23f;color:#111;border-radius:22px;padding:22px 28px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:clamp(1.8rem,9vw,2.8rem);font-weight:900;line-height:1.15;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.35);animation:ipop .7s cubic-bezier(.2,1.5,.4,1) both}
+.ic small{display:block;margin-top:10px;font-size:.95rem;font-weight:600;opacity:.7}
+@keyframes ipop{from{opacity:0;transform:translateY(45vh) scale(.2) rotate(-16deg)}to{opacity:1;transform:rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){.ic{animation:none;transform:rotate(-4deg)}}
+.c{position:fixed;top:-20px;font-size:22px;pointer-events:none;animation:fall linear forwards;z-index:5}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.c{display:none}}
+</style>
+</head>
+<body>
+<div class="intro" id="intro"><div class="ic">Lan boş, bak buraya<small>Dokun</small></div></div>
+<div class="cr7"><div class="num">7</div><div><b>Ronaldo</b><br>Messi daha iyi. 🐐</div></div>
+<div class="bar" style="display:none"><input id="n" placeholder="Ödülü alacak kişinin adı" aria-label="Ad"><button id="mk">Hazırla</button></div>
+<div class="cert">
+<h1>Yılın En Boş İnsanı</h1>
+<p class="sub">Büyük Ödül Belgesi</p>
+<p>Bu yıl gösterdiği olağanüstü boşluk performansıyla herkesi geride bırakan</p>
+<div id="who">İlhan</div>
+<p>kişisine, şükranlarımızla ve hiçbir şey yapmadan verilmiştir.</p>
+<ul>
+<li>Bomboş bir adamsın</li>
+<li>Sabahtan akşama kadar Medine ile konuşuyorsun</li>
+<li>Mesajlara üç gün sonra “bakamadım” diyerek cevap verme başarısı</li>
+</ul>
+<div class="foot">
+<div><span id="d"></span><br>Tarih</div>
+<button class="seal" id="seal" aria-label="Mühür">BOŞLUK KURULU ONAYLI</button>
+<div class="sig"><i>Boşluk Kurulu Başkanı</i></div>
+</div>
+</div>
+<button class="more" id="more">Bir şey daha var</button>
+<div id="pop" hidden>
+<div class="card">İlhan, bomboş adamsın.</div>
+<div class="bye" id="bye" hidden>Hadi görüşürüz boş adam.<small>dostnes</small></div>
+</div>
+<script>
+const who=document.getElementById('who'),n=document.getElementById('n');
+document.getElementById('d').textContent=new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
+function setName(){const v=n.value.trim();if(v)who.textContent=v}
+document.getElementById('mk').onclick=()=>{setName();confetti()};
+n.addEventListener('keydown',e=>{if(e.key==='Enter'){setName();confetti()}});
+document.getElementById('seal').onclick=confetti;
+document.getElementById('more').onclick=function(){this.hidden=true;const p=document.getElementById('pop');p.hidden=false;p.scrollIntoView({behavior:'smooth',block:'center'});confetti();setTimeout(()=>{document.getElementById('bye').hidden=false},1800)};
+document.getElementById('intro').onclick=function(){this.classList.add('gone');setTimeout(()=>this.remove(),500);confetti()};
+function confetti(){const e=['🎉','🎊','⭐','🏆'];for(let i=0;i<30;i++){const s=document.createElement('span');s.className='c';s.textContent=e[i%4];s.style.left=Math.random()*100+'%';s.style.animationDuration=(2+Math.random()*2)+'s';s.style.animationDelay=(Math.random()*.6)+'s';document.body.appendChild(s);s.addEventListener('animationend',()=>s.remove())}}
+</script>
+</body>
+</html>
