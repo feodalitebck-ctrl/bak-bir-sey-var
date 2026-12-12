@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Yeşim’e</title>
+<meta name="claude:search" content="Yeşim için hazırlanmış hafif esprili, arkadaşça bir özür sayfası. Açılınca ismi görünür, altında özür mesajı yavaşça yazılır, arkada yeşil yapraklar süzülür ve sonunda Barışalım ya da Biraz daha kızgınım diye iki seçenek çıkar. Koyu yeşil zeminde krem yazı.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#10241c;--text:#f3f0e4;--muted:#b9cdbf;--leaf:#6fcf97;--ink:#0b1c14;--line:#2f5a47;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef6ef;--text:#173326;--muted:#4b6b58;--leaf:#2e9d63;--ink:#fff;--line:#b5d4c0}}
+:root[data-theme="dark"]{--bg:#10241c}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;display:flex;justify-content:center;text-align:center;overflow-x:hidden}
+.stage{position:relative;z-index:2;width:100%;max-width:520px;padding:32px 24px;margin:auto 0}
+h1{margin:0;font-size:clamp(3.6rem,20vw,6.5rem);font-weight:400;font-style:italic;color:var(--leaf);letter-spacing:-.02em;animation:glow 4s ease-in-out 2.2s infinite}
+.msg{margin:14px 0 0;font-size:clamp(1.15rem,4.8vw,1.45rem);line-height:1.55;min-height:9em;text-align:left;white-space:pre-line}
+#ask{margin-top:18px;animation:in 1s ease both}
+#ask[hidden]{display:none}
+#ask p{margin:0 0 14px;font-size:1.3rem;color:var(--muted)}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+button{font:inherit;font-size:1.05rem;border-radius:999px;padding:12px 28px;cursor:pointer;border:2px solid var(--leaf);background:var(--leaf);color:var(--ink);transition:transform .15s}
+button.alt{background:transparent;color:var(--text);border-color:var(--line)}
+button:active{transform:scale(.96)}
+button:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+#reply{margin:18px 0 0;font-size:1.25rem;color:var(--muted);min-height:1.5em}
+h1 span{display:inline-block;animation:rise .9s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--i) * .14s)}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.5) rotate(-12deg)}to{opacity:1;transform:none}}
+@keyframes glow{0%,100%{text-shadow:0 0 0 transparent}50%{text-shadow:0 0 30px var(--leaf)}}
+.happy{animation:tada .9s ease}
+@keyframes tada{0%{transform:scale(1)}30%{transform:scale(1.18) rotate(-3deg)}60%{transform:scale(.95) rotate(2deg)}100%{transform:scale(1)}}
+.msg::after{content:"▍";opacity:.6;animation:blink 1s steps(2) infinite}
+.msg.done::after{content:none}
+@keyframes blink{50%{opacity:0}}
+#yes{animation:beat 1.8s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.07)}}
+.blob{position:fixed;z-index:0;width:55vmax;height:55vmax;border-radius:50%;filter:blur(60px);opacity:.25;background:var(--leaf);animation:float 18s ease-in-out infinite alternate;pointer-events:none}
+.b1{top:-22vmax;left:-18vmax}
+.b2{bottom:-26vmax;right:-22vmax;animation-duration:25s}
+@keyframes float{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+#leaves{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+#leaves span{position:absolute;top:-40px;opacity:0;animation:drift linear forwards}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes drift{0%{opacity:0;transform:translate(0,0) rotate(0)}12%{opacity:.8}100%{opacity:0;transform:translate(var(--dx),110vh) rotate(300deg)}}
+@media (prefers-reduced-motion:reduce){h1,h1 span,#ask,#yes,.blob,.happy{animation:none}#leaves{display:none}}
+</style>
+</head>
+<body>
+<div class="stage">
+<h1>Yeşim</h1>
+<p class="msg" id="msg" aria-live="polite"></p>
+<div id="ask" hidden>
+<p>Barışalım mı?</p>
+<div class="btns">
+<button id="yes">Barışalım</button>
+<button id="wait" class="alt">Biraz daha kızgınım</button>
+</div>
+</div>
+<p id="reply" aria-live="polite"></p>
+</div>
+<div class="blob b1"></div><div class="blob b2"></div>
+<div id="leaves"></div>
+<script>
+const hh=document.querySelector('h1');hh.innerHTML=[...hh.textContent].map((c,i)=>'<span style="--i:'+i+'">'+c+'</span>').join('');
+const L=document.getElementById('leaves'),msg=document.getElementById('msg'),reply=document.getElementById('reply');
+function leaf(n){for(let i=0;i<n;i++){const s=document.createElement('span');s.textContent='🍃';s.style.left=Math.random()*100+'%';s.style.fontSize=(14+Math.random()*16)+'px';s.style.setProperty('--dx',(Math.random()*160-80)+'px');s.style.animationDuration=(7+Math.random()*5)+'s';s.style.animationDelay=(Math.random()*(n>1?1.2:0))+'s';L.appendChild(s);s.addEventListener('animationend',()=>s.remove())}}
+setInterval(()=>leaf(1),1100);
+const text='Yeşim, bir dakika bakar mısın.\n\nBiliyorum, ben bir aşiret reisiyim. Kendime kızıyorum, sen de kızmakta haklısın.\n\nKötü niyetim yoktu, sadece biraz salaklık yaptım. Özür dilerim, gerçekten.\n\nBir daha daha az salaklık yapmaya çalışacağım. Söz.';
+let i=0;(function t(){msg.textContent=text.slice(0,++i);if(i<text.length)setTimeout(t,45);else{msg.classList.add('done');setTimeout(()=>{document.getElementById('ask').hidden=false},600)}})();
+document.getElementById('yes').onclick=()=>{document.getElementById('ask').hidden=true;reply.textContent='Yaşasın, barıştık! Bir çay ya da kahve benden.';leaf(40);hh.classList.add('happy')};
+document.getElementById('wait').onclick=()=>{reply.textContent='Tamam, kızgınlık süresi dolunca haber ver. Kapıda bekliyorum.'};
+</script>
+</body>
+</html>
