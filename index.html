@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Yeşim, özür dilerim</title>
+<meta name="claude:search" content="Yeşim adlı bir arkadaştan özür dilemek için hazırlanmış şakacı, süslü bir özür sayfası. Çizgili kâğıt görünümlü bir mektup, arka planda süzülen çiçek ve kalpler, sayfa içinde sentezlenen yumuşak bir fon müziğini açıp kapatan düğme ve “Beni affeder misin?” sorusu var; “Hayır” düğmesi kaçar, “Evet” kalpli bir teşekkür ekranı açar.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --bg1:#F6E6F5; --bg2:#DDE6FB; --card:#FFFDFB; --ink:#2A2447; --muted:#6A6490;
+  --accent:#D63F7A; --accent-ink:#FFFFFF; --soft:#EDEAFA; --line:#E7D9EE; --rule:#EFE3F2; --tape:#F4C95D;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg1:#21173F; --bg2:#12122B; --card:#262046; --ink:#F1EEFF; --muted:#B5AEDB;
+    --accent:#FF6FA3; --accent-ink:#2A0F1D; --soft:#322A57; --line:#3E3669; --rule:#302A55; --tape:#C79A2E; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg1:#21173F; --bg2:#12122B; --card:#262046; --ink:#F1EEFF; --muted:#B5AEDB;
+  --accent:#FF6FA3; --accent-ink:#2A0F1D; --soft:#322A57; --line:#3E3669; --rule:#302A55; --tape:#C79A2E; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:"Nunito",system-ui,sans-serif;line-height:1.75;min-height:100vh;
+  background:linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;
+  display:flex;align-items:center;justify-content:center;padding:36px 16px;overflow-x:hidden}
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.float{position:absolute;bottom:-40px;opacity:.85;animation:drift linear forwards}
+@keyframes drift{
+  0%{transform:translate(0,0) rotate(0)}
+  50%{transform:translate(30px,-55vh) rotate(18deg)}
+  100%{transform:translate(-20px,-115vh) rotate(-14deg);opacity:0}
+}
+.letter{position:relative;z-index:1;width:100%;max-width:580px;background-color:var(--card);
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,var(--rule) 31px,var(--rule) 32px);
+  border:1px solid var(--line);border-radius:6px 6px 22px 22px;padding:48px 34px 34px 34px;
+  transform:rotate(-.8deg);box-shadow:0 24px 50px -24px rgba(70,40,150,.45)}
+.letter::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:28px;margin-left:-55px;
+  background:var(--tape);opacity:.85;transform:rotate(3deg);border-radius:3px}
+.letter::after{content:"";position:absolute;left:46px;top:0;bottom:0;border-left:2px solid var(--accent);opacity:.25}
+h1{font-family:"Caveat",cursive,serif;font-size:clamp(2.5rem,10vw,3.7rem);line-height:1.05;margin:0 0 16px;font-weight:700;color:var(--accent)}
+p{margin:0 0 14px;font-size:1.05rem;max-width:62ch}
+.sign{font-family:"Caveat",cursive;font-size:1.8rem;margin:20px 0 0;text-align:right}
+.music{display:inline-flex;align-items:center;gap:8px;margin:6px 0 18px;padding:9px 18px;border-radius:999px;
+  background:var(--soft);color:var(--ink);font-weight:700;font-size:.95rem;text-decoration:none;border:1px solid var(--line)}
+.music:hover{border-color:var(--accent)}
+.music:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.musicnote{font-size:.85rem;color:var(--muted);margin:-8px 0 14px}
+.ask{margin-top:26px;padding-top:22px;border-top:2px dashed var(--line)}
+.ask h2{font-family:"Caveat",cursive;font-size:2.1rem;margin:0 0 12px;font-weight:600}
+.btns{position:relative;display:flex;gap:12px;flex-wrap:wrap;min-height:64px;align-items:flex-start}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px 26px;cursor:pointer;font-size:1.05rem}
+#yes{background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 18px -8px var(--accent)}
+#yes:hover{filter:brightness(1.07)}
+#no{background:var(--soft);color:var(--ink);transition:transform .18s ease}
+#hint{font-size:.9rem;color:var(--muted);margin:8px 0 0;min-height:1.4em}
+#thanks{display:none;text-align:center;padding:14px 0 4px}
+#thanks h2{font-family:"Caveat",cursive;font-size:2.7rem;color:var(--accent);margin:0 0 8px;line-height:1.1}
+#thanks p{margin:0 auto 14px}
+.heart{position:fixed;bottom:-30px;font-size:26px;pointer-events:none;animation:up 3.4s ease-in forwards;z-index:5}
+@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.heart,#sky{display:none}#no{transition:none}}
+@media (max-width:480px){.letter{padding:44px 22px 28px 30px}.letter::after{left:22px}}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<main class="letter">
+  <div id="note">
+    <h1>Yeşim, mallık ettim. Özür!</h1>
+    <button class="music" id="song" type="button" aria-pressed="false">🎵 Müziği aç</button>
+    <p class="musicnote">Telifsiz, bu sayfaya özel yapılmış küçük bir melodi. Sesin açık olsun. Sezen Aksu’yu tercih edersen <a href="https://www.youtube.com/results?search_query=Sezen+Aksu+Kusura+Bakma" target="_blank" rel="noopener" style="color:inherit">buradan aç</a>.</p>
+    <p>Tamam, mallık ettim. Kabul ediyorum, inkâr yok.</p>
+    <p>Ama söz veriyorum, bir daha böyle bir mallık yapmam. Beni bilirsin, biraz böyleyim. Ama kalbim temiz, niyetim hep iyi.</p>
+    <p>Barışalım mı? Karşılığında bir çay, olmadı iki çay, çok ısrar edersen simit de benden.</p>
+    <p class="sign">Enes Bucak (pişman ve mahcup)</p>
+
+    <div class="ask" id="ask">
+      <h2>Beni affeder misin?</h2>
+      <div class="btns" id="btns">
+        <button id="yes" type="button">Evet, affettim</button>
+        <button id="no" type="button">Hayır</button>
+      </div>
+      <p id="hint" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div id="thanks" role="status">
+    <h2>Yaşasın, affedildim! Sağ ol Yeşim!</h2>
+    <p>Bana bir şans verdiğin için sağ ol. Mallık kotamı bugünlük doldurdum, söz. Çay da simit de benden. ☕</p>
+    <a class="music" href="https://www.youtube.com/results?search_query=Sezen+Aksu+Kusura+Bakma" target="_blank" rel="noopener">🎵 Barış şarkısı</a>
+  </div>
+</main>
+
+<script>
+(function(){
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var sky=document.getElementById("sky");
+  var icons=["🌸","💗","✨","🕊️","☕","💌","🌷"];
+  function spawn(){
+    if(sky.children.length>16)return;
+    var s=document.createElement("span");
+    s.className="float";
+    s.textContent=icons[Math.floor(Math.random()*icons.length)];
+    s.style.left=(Math.random()*96)+"vw";
+    s.style.fontSize=(18+Math.random()*20)+"px";
+    var d=9+Math.random()*7;
+    s.style.animationDuration=d+"s";
+    sky.appendChild(s);
+    setTimeout(function(){s.remove();},d*1000+200);
+  }
+  if(!reduce){for(var i=0;i<7;i++)setTimeout(spawn,i*500);setInterval(spawn,900);}
+
+  var ctx=null,master=null,playing=false,step=0,nextT=0,timer=null,eighth=60/72/2;
+  var chords=[[220,261.63,329.63],[174.61,220,261.63],[261.63,329.63,392],[196,246.94,293.66]];
+  var mel=[[659.25,0,587.33,0,523.25,0,587.33,0],[523.25,0,440,0,523.25,0,587.33,0],[659.25,0,523.25,0,784,0,659.25,0],[587.33,0,493.88,0,587.33,0,0,0]];
+  var arp=[0,1,2,1,0,1,2,1];
+  function tone(f,t,d,v,type){
+    var o=ctx.createOscillator(),g=ctx.createGain();
+    o.type=type;o.frequency.value=f;
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.linearRampToValueAtTime(v,t+0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+    o.connect(g);g.connect(master);o.start(t);o.stop(t+d+0.05);
+  }
+  function sched(){
+    while(nextT<ctx.currentTime+0.35){
+      var bar=Math.floor(step/8)%4,i=step%8,c=chords[bar];
+      tone(c[arp[i]],nextT,1.1,0.11,"triangle");
+      if(i===0)tone(c[0]/2,nextT,3,0.13,"sine");
+      var m=mel[bar][i];
+      if(m)tone(m,nextT,1.7,0.09,"sine");
+      nextT+=eighth;step++;
+    }
+  }
+  var songBtn=document.getElementById("song");
+  songBtn.addEventListener("click",function(){
+    try{
+      if(!ctx){
+        var AC=window.AudioContext||window.webkitAudioContext;
+        ctx=new AC();master=ctx.createGain();master.gain.value=0.6;
+        var dl=ctx.createDelay(),fb=ctx.createGain();
+        dl.delayTime.value=0.3;fb.gain.value=0.3;
+        master.connect(ctx.destination);master.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(ctx.destination);
+      }
+      if(!playing){
+        ctx.resume();nextT=ctx.currentTime+0.1;
+        timer=setInterval(sched,100);playing=true;
+        songBtn.textContent="🔇 Müziği kapat";
+      }else{
+        clearInterval(timer);playing=false;ctx.suspend();
+        songBtn.textContent="🎵 Müziği aç";
+      }
+      songBtn.setAttribute("aria-pressed",playing?"true":"false");
+    }catch(err){songBtn.textContent="Müzik bu cihazda açılmadı";}
+  });
+
+  var no=document.getElementById("no"), yes=document.getElementById("yes");
+  var box=document.getElementById("btns"), hint=document.getElementById("hint");
+  var tries=0;
+  var lines=["Ayy, yakalayamadın.","Emin misin? Bir daha düşün.","Bu düğme biraz utangaç.","Evet düğmesi çok daha yakın…","Lütfen? Mallığım geçici, dostluğumuz kalıcı."];
+  function dodge(e){
+    if(e&&e.type==="touchstart")e.preventDefault();
+    tries++;
+    var maxX=Math.max(0,box.clientWidth-no.offsetWidth-8);
+    var x=Math.round(Math.random()*maxX)-no.offsetLeft+box.offsetLeft;
+    var y=Math.round(Math.random()*60)-10;
+    no.style.transform="translate("+x+"px,"+y+"px) scale("+Math.max(.6,1-tries*.07)+")";
+    hint.textContent=lines[Math.min(tries-1,lines.length-1)];
+  }
+  no.addEventListener("pointerenter",dodge);
+  no.addEventListener("touchstart",dodge,{passive:false});
+  no.addEventListener("focus",dodge);
+  no.addEventListener("click",function(e){e.preventDefault();dodge();});
+  yes.addEventListener("click",function(){
+    document.getElementById("note").style.display="none";
+    document.getElementById("thanks").style.display="block";
+    if(reduce)return;
+    var set=["💗","💜","🌸","✨","☕"];
+    for(var i=0;i<26;i++){(function(i){
+      setTimeout(function(){
+        var h=document.createElement("span");
+        h.className="heart";h.textContent=set[i%set.length];
+        h.style.left=(Math.random()*95)+"vw";
+        h.style.animationDuration=(2.4+Math.random()*2)+"s";
+        document.body.appendChild(h);
+        setTimeout(function(){h.remove();},5200);
+      },i*100);
+    })(i);}
+  });
+})();
+</script>
+</body>
+</html>
